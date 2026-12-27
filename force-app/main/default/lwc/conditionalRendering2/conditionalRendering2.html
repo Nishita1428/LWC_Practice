@@ -1,0 +1,57 @@
+<template>
+        <lightning-card title="conditional rendering">
+
+         <template for:each={taskList} for:item="task">
+             {task.taskId} - {task.taskName}
+         </template>
+ <br/>
+
+        <template iterator:task={taskList}>
+            <template lwc:if={task.first}>
+                {task.value.taskId} - {task.value.taskName}
+            </template>
+
+            <div key={task.value.taskId}>
+                {task.value.taskId} - {task.value.taskName}
+            </div>
+
+            <template lwc:if={task.last}>
+                {task.value.taskId} - {task.value.taskName}
+            </template>
+        </template>
+
+        
+
+
+
+
+
+
+
+
+
+           <template lwc:if={displaynobuttons}>
+<lightning-button label="btn1" onclick={handleClick1}></lightning-button>
+                <template lwc:if="{displaybtn1}">
+        
+        <p>like buttons</p>
+        </template>
+        
+<br/>
+        <lightning-button label="btn2" onclick={handleClick2}></lightning-button>
+
+         <template lwc:if="{displaybtn2}">
+        <p>subscribe button</p>
+        </template>
+<br/>
+        <lightning-button label="btn3" onclick={handleClick3}></lightning-button>
+
+      <template lwc:if="{displaybtn3}">
+        <p>unlike button</p>
+        </template>
+
+        </template>
+    </lightning-card>
+    
+    
+</template> 

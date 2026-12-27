@@ -1,0 +1,74 @@
+<template>
+ <lightning-card class="slds-m-bottom_medium" title="Conditional Rendering" >
+    <lightning-button variant="brand" label="Toggle-Button" title="Primary action" onclick={handleClick1}
+        class="slds-m-left_x-small"></lightning-button>
+    <lightning-button variant="brand" label="Size-Button" title="Primary action" onclick={handleClick2}
+        class="slds-m-left_x-small"></lightning-button>
+    <lightning-button variant="brand" label="Disable-Button" title="Primary action" onclick={handleClick3}
+        class="slds-m-left_x-small"></lightning-button>
+
+        </lightning-card>
+
+    <template lwc:if={displayNone}>
+
+
+        <!-- Simple -->
+        <template lwc:if={displayone}>
+            <div class="slds-m-top_medium slds-m-bottom_x-large">
+                <p class="slds-m-bottom_medium">
+                    Click one of the example buttons below to activate the `onclick` handler and toggle the state of
+                    each
+                    button.
+                </p>
+                <div class="slds-p-around_medium lgc-bg">
+                    <lightning-button-icon-stateful icon-name="utility:like" selected={likeState}
+                        alternative-text="Like"></lightning-button-icon-stateful>
+                    <lightning-button-icon-stateful icon-name="utility:answer" selected={answerState}
+                        alternative-text="Answer" class="slds-m-left_xx-small"></lightning-button-icon-stateful>
+                </div>
+            </div>
+        </template>
+
+
+
+
+        <!-- Sizes -->
+        <template lwc:if={displaytwo}>
+            <div class="slds-m-top_medium slds-m-bottom_x-large">
+                <p class="slds-m-bottom_medium">
+                    Button-icon-statefuls with the <code>size</code> attribute set to a valid value
+                    (<code>xx-small, x-small, small, medium</code>).
+                </p>
+                <div class="slds-p-around_medium lgc-bg">
+                    <lightning-button-icon-stateful icon-name="utility:like" size="xx-small" selected={likeStateSize01}
+                        alternative-text="Like" data-button-number="01"></lightning-button-icon-stateful>
+                    <lightning-button-icon-stateful icon-name="utility:like" size="x-small" selected={likeStateSize02}
+                        alternative-text="Like" class="slds-m-left_xx-small"
+                        data-button-number="02"></lightning-button-icon-stateful>
+
+                </div>
+            </div>
+        </template>
+
+
+
+
+
+        <!-- Disabled -->
+        <template lwc:if={displaythree}>
+            <div class="slds-m-top_medium slds-m-bottom_x-large">
+                <p class="slds-m-bottom_medium">
+                    Button-icon-statefuls with the <code>disabled</code> attribute set.
+                </p>
+                <div class="slds-p-around_medium lgc-bg">
+                    <lightning-button-icon-stateful icon-name="utility:like" disabled selected={likeStateDisabled}
+                        alternative-text="Like"></lightning-button-icon-stateful>
+                    <lightning-button-icon-stateful icon-name="utility:answer" disabled selected={answerStateDisabled}
+                        alternative-text="Answer" class="slds-m-left_xx-small"></lightning-button-icon-stateful>
+                </div>
+            </div>
+        </template>
+
+
+    </template>
+</template>
