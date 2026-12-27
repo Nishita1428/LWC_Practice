@@ -1,0 +1,13 @@
+<template>
+    <div class="slds-box" style="background-color: rgb(75, 158, 11);text-align: center;color: blueviolet;font-weight: bold;">
+        <lightning-card title='Data Binding'>
+            {msg} = msg coming from js
+   <lightning-input label="Enter Your Message" value={msg} onchange={HandleChange}></lightning-input>
+            <lightning-button variant="success" label="Success" title="Successful action" class="slds-m-left_x-small" onclick={clickHandle} slot="actions"></lightning-button>
+
+            
+        </lightning-card>
+     
+</div>
+
+</template>

@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="Calculator">
+        
+        <lightning-input label="Enter num1" type="number" value={num1} onchange={handleNum1}></lightning-input>
+        <lightning-input label="Enter num2" type="number" value={num2} onchange={handleNum2}></lightning-input>
+<div class="slds-m-around_medium">
+        <lightning-button class="slds-m-around_medium" label="+" onclick={add}></lightning-button>
+        <lightning-button class="slds-m-around_medium" label="-" onclick={subtract}></lightning-button>
+        <lightning-button class="slds-m-around_medium" label="*" onclick={mul}></lightning-button>
+        <lightning-button class="slds-m-around_medium" label="/" onclick={divide}></lightning-button>
+</div>
+
+<div>
+    <p>Result: {result}</p>
+</div>
+    </lightning-card>
+</template>
