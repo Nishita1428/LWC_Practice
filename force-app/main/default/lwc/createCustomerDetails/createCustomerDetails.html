@@ -1,0 +1,159 @@
+
+<template>
+    <lightning-card title="Create Customer Details"
+                    icon-name="standard:account">
+
+        <div class="slds-p-around_medium">
+
+            <!-- ACCOUNT DETAILS -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                Account Details
+            </h2>
+
+            <lightning-input
+                label="Account Name"
+                data-id="accountName"
+                required>
+            </lightning-input>
+
+            <lightning-combobox
+                label="Industry"
+                data-id="industry"
+                options={industryOptions}>
+            </lightning-combobox>
+
+            <lightning-input
+                label="Account Phone"
+                type="tel"
+                data-id="accountPhone">
+            </lightning-input>
+
+            <lightning-input
+                label="Annual Revenue"
+                type="number"
+                data-id="annualRevenue">
+            </lightning-input>
+
+            <div class="slds-m-vertical_large slds-border_bottom"></div>
+
+
+            <!-- CONTACT DETAILS -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                Contact Details
+            </h2>
+
+            <lightning-input
+                label="First Name"
+                data-id="firstName">
+            </lightning-input>
+
+            <lightning-input
+                label="Last Name"
+                data-id="lastName"
+                required>
+            </lightning-input>
+
+            <lightning-input
+                label="Email"
+                type="email"
+                data-id="email">
+            </lightning-input>
+
+            <lightning-input
+                label="Contact Phone"
+                type="tel"
+                data-id="contactPhone">
+            </lightning-input>
+
+            <lightning-input
+                label="Title"
+                data-id="title">
+            </lightning-input>
+
+            <div class="slds-m-vertical_large slds-border_bottom"></div>
+
+
+            <!-- OPPORTUNITY DETAILS -->
+            <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                Opportunity Details
+            </h2>
+
+            <lightning-input
+                label="Opportunity Name"
+                data-id="opportunityName"
+                required>
+            </lightning-input>
+
+            <lightning-input
+                label="Amount"
+                type="number"
+                data-id="amount">
+            </lightning-input>
+
+            <lightning-combobox
+                label="Stage"
+                data-id="stage"
+                options={stageOptions}
+                value="Prospecting"
+                required>
+            </lightning-combobox>
+
+            <lightning-input
+                label="Close Date"
+                type="date"
+                data-id="closeDate"
+                required>
+            </lightning-input>
+
+
+            <!-- CREATE CUSTOMER BUTTON -->
+            <div class="slds-m-top_large slds-align_absolute-center">
+
+                <lightning-button
+                    label="Create Customer"
+                    variant="brand"
+                    onclick={handleCreate}
+                    disabled={isLoading}>
+                </lightning-button>
+
+            </div>
+
+
+            <!-- LOADING SPINNER -->
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Creating records"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+
+            <!-- SUCCESS: DISPLAY RECORD IDs -->
+            <template if:true={accountId}>
+
+                <div class="slds-box slds-theme_success slds-m-top_large">
+
+                    <h2 class="slds-text-heading_medium slds-m-bottom_small">
+                        Customer Created Successfully!
+                    </h2>
+
+                    <p>
+                        <strong>Account ID:</strong> {accountId}
+                    </p>
+
+                    <p>
+                        <strong>Contact ID:</strong> {contactId}
+                    </p>
+
+                    <p>
+                        <strong>Opportunity ID:</strong> {opportunityId}
+                    </p>
+
+                </div>
+
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
