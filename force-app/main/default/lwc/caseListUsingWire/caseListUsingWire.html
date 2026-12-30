@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="Case Record displayed using wire method Without parameter">
+        <template for:each={caseList} for:item="caseRec">
+             <p key={caseRec.Id}>
+                Origin: {caseRec.Origin}
+                <br/>
+                Priority: {caseRec.Priority}
+                <br/>
+                Subject: {caseRec.Subject}
+                <br/>
+                Reason: {caseRec.Reason}
+                <br/><br/><br/><br/>
+            </p>
+        </template>
+    </lightning-card>
+</template>

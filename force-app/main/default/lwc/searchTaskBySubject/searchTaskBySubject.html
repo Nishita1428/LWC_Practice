@@ -1,0 +1,16 @@
+<template>
+    <lightning-card title="call apex method using wire service With parameter">
+        <template for:each={taskList} for:item="taskRec">
+             <p key={taskRec.Id}>
+                Status: {taskRec.Status}
+                <br/>
+                Subject: {taskRec.Subject}
+                <br/>
+                Description: {taskRec.Description}
+                <br/><br/><br/><br/>
+                
+                
+            </p>
+        </template>
+    </lightning-card>
+</template>
